@@ -306,7 +306,7 @@ cat /root/root.txt
 THM{80UN7Y_h4cK3r}
 ```
 
-![[Screenshot From 2026-12-02 08-21-18.png]]
+images/Screenshot From 2026-12-02 08-21-18.png
 ---
 
 ## 9. Final Results
