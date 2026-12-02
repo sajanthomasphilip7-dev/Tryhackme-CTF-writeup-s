@@ -138,7 +138,6 @@ The file contained 26 possible passwords, many related to the terms Red Dragon a
 This suggested that the files could be used to identify valid SSH credentials.
 
 
-![](images/Screenshot%20From%202026-12-02%2008-20-45.png)
 
 ## 4. SSH Password Discovery – Hydra
 
