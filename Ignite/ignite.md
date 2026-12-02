@@ -1,5 +1,6 @@
 
 # # Ignite (CVE-2018-16763) — CTF Walkthrough
+  ![](images/10.png)
 
 ## Overview
 
