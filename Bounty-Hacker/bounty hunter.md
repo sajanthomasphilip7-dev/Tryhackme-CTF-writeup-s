@@ -5,7 +5,7 @@ https://tryhackme.com/room/cowboyhacker?utm_campaign=social_share&utm_medium=soc
 
 ## Complete Machine Walkthrough
 
-![[Screenshot From 2026-12-02 07-34-10.png]]
+![FTP Screenshot](images/Screenshot%20From%202026-12-02%2008-14-39.png)
 
 **Platform:** TryHackMe  
 **Machine:** Bounty Hacker  
