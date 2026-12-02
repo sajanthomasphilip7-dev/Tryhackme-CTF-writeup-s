@@ -166,6 +166,7 @@ I used the `su` command to switch to the root account.
 ```bash
 su root
 ```
+![](images/9.png)
 
 When prompted for the password, I entered:
 
