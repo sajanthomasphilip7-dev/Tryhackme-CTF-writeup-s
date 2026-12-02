@@ -1,5 +1,4 @@
 ![](images/12.png)
-
 ## **1. Introduction**
 
 **Agent Sudo** is a Linux-based TryHackMe machine. The objective is to enumerate the target, discover credentials through FTP and steganography, gain SSH access, and exploit a sudo misconfiguration to obtain root privileges.
@@ -31,9 +30,6 @@
 
 ## **2. Reconnaissance – Nmap Scan**
 
-How many open ports?
-3
-
 First, I performed an Nmap scan to identify open ports and running services.
 
 **Command:**
@@ -41,14 +37,16 @@ First, I performed an Nmap scan to identify open ports and running services.
 ```
 nmap -A -sC -sV -T4 10.49.188.134
 ```
-![](images/13.png)
+
 **Results:**
 
-|Port|Service|Version|
-|---|---|---|
-|21|FTP|vsftpd 3.0.3|
-|22|SSH|OpenSSH 7.6p1|
-|80|HTTP|Apache 2.4.29|
+![](images/13.png)
+
+| Port | Service | Version       |
+| ---- | ------- | ------------- |
+| 21   | FTP     | vsftpd 3.0.3  |
+| 22   | SSH     | OpenSSH 7.6p1 |
+| 80   | HTTP    | Apache 2.4.29 |
 
 **Observations:**
 
@@ -61,6 +59,7 @@ nmap -A -sC -sV -T4 10.49.188.134
 - The target is running Ubuntu Linux.
     
 
+How many open ports? `3`
 ## **3. Web Enumeration – Gobuster**
 
 Next, I performed directory enumeration against the web server using Gobuster.
@@ -84,15 +83,22 @@ server-status   (Status: 403)
 
 No interesting directories were discovered.
 
+I then used curl to inspect the website.
 
 ```
- http://10.49.188.134
+http://10.49.188.134
 ```
+
+**Website response:**
+
+How do you redirect yourself to a secret page? `user-agent`
+
 ![](images/11.png)
+What is the agent name? `chris`
 
+    
 
-```
-
+This suggested that FTP might be a good starting point.
 
 ## **4. FTP Brute Force – Hydra**
 
@@ -103,8 +109,8 @@ Since FTP was open and the website mentioned Chris's weak password, I attempted 
 ```
 hydra -l chris -P /usr/share/wordlists/rockyou.txt ftp://10.49.188.134
 ```
-![](images/15.png)
 
+![](images/15.png)
 Password discovered
 
 ```
@@ -115,13 +121,14 @@ password: crystal
 
 I successfully discovered Chris's FTP credentials.
 
+FTP password `crystal`
 ### **FTP Login**
 
 ```
 ftp 10.49.188.134
 ```
-![](images/16.png)
 
+![](images/16.png)
 Credentials:
 
 ```
@@ -160,8 +167,8 @@ I started by analyzing `cutie.png` using Binwalk.
 ```
 binwalk -e cutie.png
 ```
-![](images/17.png)
 
+![](images/17.png)
 **Output:**
 
 ```
@@ -185,6 +192,7 @@ The extracted directory contained:
 
 I used `zip2john` to extract the password hash.
 
+![](images/18.png)
 ```
 zip2john 8702.zip > zip_hash.txt
 ```
@@ -200,7 +208,6 @@ Password cracked
 ```
 alien (8702.zip/To_agentR.txt)
 ```
-![](images/18.png)
 
 The ZIP password was:
 
@@ -208,6 +215,7 @@ The ZIP password was:
 alien
 ```
 
+Zip file password `alien`
 ### **Extracting the ZIP archive**
 
 I installed 7-Zip:
@@ -215,6 +223,8 @@ I installed 7-Zip:
 ```
 sudo apt install p7zip-full
 ```
+
+![](images/19.png)
 
 On my Kali installation, the package manager selected `7zip`.
 
@@ -247,8 +257,6 @@ as soon as possible!
 By,
 Agent R
 ```
-`
-![](images/19.png)
 
 ### **Base64 Decoding**
 
@@ -268,8 +276,10 @@ Area51
 
 This gave me another possible clue for the next stage.
 
+steg password `Area51`
 ## **6. Image Steganography – Steghide**
 
+![](images/110.png)
 Next, I investigated the other downloaded image, `cute-alien.jpg`.
 
 I used Steghide to check for hidden data.
@@ -304,8 +314,10 @@ ask agent R who set this password for you.
 Your buddy,
 chris
 ```
-![](images/110.png)
 
+Who is the other agent (in full name)? `james`
+
+SSH password `hackerrules!`
 ### **Credentials discovered**
 
 **SSH Credentials**
@@ -318,6 +330,8 @@ Found
 |Password|`hackerrules!`|
 
 ## **7. SSH Login – Initial Access**
+
+![](images/111.png)
 
 Using the credentials discovered in the hidden message, I connected to the target through SSH.
 
@@ -367,12 +381,21 @@ User flag captured
 ```
 b03d975e8c92a7c04146cfa7a5a313c7
 ```
-![](images/111.png)
 
+What is the user flag?  b03d975e8c92a7c04146cfa7a5a313c7
+
+
+What is the incident of the photo called? `Roswell alien autopsy`
+We had to download the image we saw within James’s user into the root user in order to reverse search it using Google, and using some OSINT search skills, we were able to find the incident as reported by Fox News
+
+
+CVE number for the escalation
+[CVE-2019-14287](https://www.exploit-db.com/exploits/47502)
 ## **8. Privilege Escalation – Sudo Misconfiguration**
 
 After obtaining the user flag, I checked which commands James could execute using sudo.
 
+![](images/112.png)
 **Command:**
 
 ```
@@ -457,10 +480,13 @@ cat /root/root.txt
 ```
 b53a02f55b57d4439e3341834d70c062
 ```
-![](images/112.png)
 
 Machine completed – Root obtained
 
+What is the root flag? b53a02f55b57d4439e3341834d70c062
+
+
+Who is Agent R? `DesKel`
 ## **10. Attack Path Summary**
 
 1. **Nmap Enumeration**
