@@ -141,6 +141,8 @@ This suggested that the files could be used to identify valid SSH credentials.
 
 ## 4. SSH Password Discovery – Hydra
 
+![](images/Screenshot%20From%202026-12-02%2008-57-11.png)
+
 Based on the information collected from FTP:
 
 - Username: `lin`
