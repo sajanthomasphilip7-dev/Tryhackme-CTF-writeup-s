@@ -113,6 +113,7 @@ Execute LinPEAS:
 ```bash
 ./linpeas.sh
 ```
+![](images/7.png)
 
 ### Important LinPEAS Findings
 
@@ -162,7 +163,7 @@ I decided to test whether this password was reused by the root account.
 ## 7. Privilege Escalation – Root Access
 
 I used the `su` command to switch to the root account.
-![](images/7.png)
+
 ```bash
 su root
 ```
