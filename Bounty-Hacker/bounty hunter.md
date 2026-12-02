@@ -48,7 +48,7 @@ nmap -sC -sV -T4 10.49.139.145
 
 **Results:**
 
-![[Screenshot From 2026-12-02 07-42-22.png]]
+![](images/Screenshot%20From%202026-12-02%2007-42-22.png)
 
 |Port|Service|Version|
 |---|---|---|
@@ -69,11 +69,11 @@ This provides an opportunity to investigate the FTP server without valid credent
 
 3. **FTP Enumeration**
 
-![[Screenshot From 2026-12-02 08-18-43.png]]
+![](images/Screenshot%20From%202026-12-02%2008-18-43.png)
 
 I connected to the FTP service using anonymous authentication.
 
-![[Screenshot From 2026-12-02 08-12-49.png]]
+![](images/Screenshot%20From%202026-12-02%2008-12-49.png)
 
 ```
 ftp 10.49.139.145
@@ -122,7 +122,7 @@ Output:
 -lin
 ```
 
-![[Screenshot From 2026-12-02 08-14-39.png]]
+![](images/Screenshot%20From%202026-12-02%2008-14-39.png)
 
 The task file revealed an important username clue: `lin`.
 
@@ -132,13 +132,13 @@ Next, I examined the password list.
 cat locks.txt
 ```
 
-![[Screenshot From 2026-12-02 08-14-27 1.png]]
+![](images/Screenshot%20From%202026-12-02%2008-14-27.png)
 The file contained 26 possible passwords, many related to the terms Red Dragon and Syndicate.
 
 This suggested that the files could be used to identify valid SSH credentials.
 
 
-![[Screenshot From 2026-12-02 08-19-53.png]]
+![](images/Screenshot%20From%202026-12-02%2008-20-45.png)
 
 ## 4. SSH Password Discovery – Hydra
 
@@ -181,7 +181,8 @@ password: RedDr4gonSynd1cat3
 
 We successfully recovered the SSH credentials.
 
-![[Screenshot From 2026-12-02 08-20-45.png]]
+
+![](images/Screenshot%20From%202026-12-02%2008-20-45.png)
 
 ## 5. Initial Access – SSH Login
 
@@ -224,7 +225,7 @@ cat user.txt
 THM{CR1M3_SyNd1C4T3}
 ```
 
-![[Screenshot From 2026-12-02 08-21-13.png]]
+![](images/Screenshot%20From%202026-12-02%2008-21-13.png)
 ## 6. Privilege Escalation – Sudo Enumeration
 
 After obtaining user access, I checked which commands the current user could execute with elevated privileges.
@@ -305,8 +306,7 @@ cat /root/root.txt
 ```
 THM{80UN7Y_h4cK3r}
 ```
-
-images/Screenshot From 2026-12-02 08-21-18.png
+![](images/Screenshot%20From%202026-12-02%2008-21-18.png)
 ---
 
 ## 9. Final Results
